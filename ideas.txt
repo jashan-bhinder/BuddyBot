@@ -1,0 +1,88 @@
+Instead of just “users can send messages,” build features that prove real networking skill:
+
+TCP client-server architecture
+multiple clients connected at once
+user authentication
+private messages and group chats
+message history stored in a database
+connection handling when users disconnect/reconnect
+heartbeat or keepalive system
+rate limiting to prevent spam
+TLS/encryption
+file transfer over TCP
+load testing with many fake clients
+Docker deployment
+clean protocol documentation
+
+
+JAVA STRUCTURE:
+
+tcp-messenger/
+  server/
+    ChatServer.java
+    ClientHandler.java
+    MessageRouter.java
+    SessionManager.java
+    UserSession.java
+    RateLimiter.java
+    HeartbeatMonitor.java
+
+  client/
+    ChatClient.java
+    ServerConnection.java
+    ConsoleUI.java
+
+  bot/
+    BuddyBotClient.java
+    BuddyBotService.java
+    BotResponseGenerator.java
+
+  protocol/
+    Message.java
+    MessageType.java
+    ProtocolParser.java
+    ProtocolValidator.java
+
+  auth/
+    AuthService.java
+    PasswordHasher.java
+
+  database/
+    DatabaseConnection.java
+    UserRepository.java
+    MessageRepository.java
+    GroupRepository.java
+
+  filetransfer/
+    FileTransferManager.java
+    FileChunk.java
+
+  config/
+    ServerConfig.java
+
+
+Possibly Adding AI to the architecture:
+
+User Client 1
+     |
+     | TCP
+     v
+Chat Server  <---- TCP ----> Buddy Bot AI Client
+     ^
+     | TCP
+     |
+User Client 2
+
+Chat Server
+     |
+     v
+Database / Logs
+
+
+Notes:
+
+Buddy Bot is a TCP-based chat application where normal users
+connect to a central chat server. The server handles authentication,
+private messages, group chats, message history, and connection management.
+Later, an AI bot connects as a special client that can receive messages
+and respond like a user.
